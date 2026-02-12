@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>San Valentín ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#fff5f7;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+/* título */
+h1{
+    font-size:32px;
+    margin-bottom:30px;
+}
+
+/* botones */
+.btn{
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:.2s;
+    margin:10px;
+}
+
+.si{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#ddd;
+    position:relative;
+}
+
+/* MENSAJE DE FRASES */
+.msg{
+    margin-top:15px;
+    font-weight:bold;
+    color:#ff4d6d;
+    min-height:24px;
+}
+
+/* pantalla final */
+.final{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+}
+
+/* imagen */
+.foto{
+    width:250px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+
+/* botón gato */
+.gatoBtn{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:none;
+    cursor:pointer;
+    background:#ff4d6d;
+    color:white;
+}
+
+/* gifs */
+.gifSpam{
+    position:absolute;
+    width:80px;
+    pointer-events:none;
+    animation:flotar 3s linear forwards;
+}
+
+@keyframes flotar{
+    0%{opacity:1; transform:translateY(0) scale(1);}
+    100%{opacity:0; transform:translateY(-250px) scale(1.4);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- INICIO -->
+    <div id="inicio">
+        <h1>¿Quieres ser mi San Valentín? ❤️‍🩹</h1>
+
+        <button class="btn si" onclick="aceptar()">Sí</button>
+        <button class="btn no" id="noBtn">No</button>
+
+        <div class="msg" id="msg"></div>
+    </div>
+
+
+    <!-- FINAL -->
+    <div id="final" class="final">
+
+        <h1>Te debo una cita mimi hermosa ꨄ︎</h1>
+
+        <!-- ⚠️ CAMBIA AQUÍ TU IMAGEN -->
+        <!-- Opción 1 (misma carpeta): -->
+        <img src="K&H.jpg" class="foto">
+
+        <!-- Opción 2 (link web): -->
+        <!-- <img src="https://i.imgur.com/xxxxx.jpg" class="foto"> -->
+
+        <p>₊⊹♡✧˚ ༘ ⋆｡˚⋆˙⟡♡ Eres la niña mas especial que jamas conoci, quiero compartir muchos momentos y alegrias contigo, te amo eso nunca lo dudes
+            Gracias por estar ahi y quiero que seas tu hasta el fin. ₊⊹♡✧˚ ༘ ⋆｡˚⋆˙⟡♡
+        </p>
+
+        <button class="gatoBtn" onclick="spamGifs()">𖠌</button>
+    </div>
+
+</div>
+
+
+<script>
+const noBtn = document.getElementById("noBtn")
+const msg = document.getElementById("msg")
+
+/* FRASES */
+const frases = [
+    "¿Segura?",
+    "Te invito una coca de 3L",
+    "Un hotwheel?",
+    "Pofavo",
+]
+
+let intento = 0
+
+
+/* BOTÓN NO (movimiento + frases) */
+noBtn.addEventListener("mouseover", () => {
+
+    intento++
+    msg.textContent = frases[intento % frases.length]
+
+    const rango = 120
+
+    const x = Math.random()*rango - rango/2
+    const y = Math.random()*rango - rango/2
+
+    noBtn.style.transform = `translate(${x}px, ${y}px)`
+})
+
+
+/* AL DAR SÍ */
+function aceptar(){
+    document.getElementById("inicio").style.display = "none"
+    document.getElementById("final").style.display = "flex"
+
+    spamGifs()
+}
+
+
+/* SPAM GIFS */
+function spamGifs(){
+
+    const gifURL = "https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGIzbTRndzE4Mmo3Znc4ZXdseGlsczZjZHd6cG1zdjk5Z3lobmJ6NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/vPzbDN4rBxuvtpSpzF/giphy.gif"
+
+    for(let i=0;i<25;i++){
+
+        const gif = document.createElement("img")
+
+        gif.src = gifURL
+        gif.className = "gifSpam"
+
+        gif.style.left = Math.random()*100 + "vw"
+        gif.style.top = Math.random()*100 + "vh"
+
+        document.body.appendChild(gif)
+
+        setTimeout(()=>gif.remove(),3000)
+    }
+}
+</script>
+
+</body>
+</html>
